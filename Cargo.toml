@@ -1,0 +1,10 @@
+[package]
+name = "gpu-compiler"
+version = "0.1.0"
+edition = "2024"
+description = "A Standard ML compiler that runs lexing and type inference on the GPU"
+
+[dependencies]
+bytemuck = { version = "1.25", features = ["derive"] }
+pollster = "0.4"
+wgpu = "30"
