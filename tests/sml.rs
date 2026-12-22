@@ -246,7 +246,10 @@ fn gpu_union_find_matches_a_constructor_chain() {
     // vars[3] is in the int chain, so this tuple equation must fail.
     pool.eq(left, right, span);
     assert!(ty::unify_cpu(&pool).is_err());
-    assert!(gpu_compiler::gpu::unify(&pool).is_err());
+    assert!(matches!(
+        gpu_compiler::gpu::unify(&pool),
+        Err(gpu_compiler::gpu::GpuFail::Unify(ty::UnifyFail::Mismatch { .. }))
+    ));
 
     let mut pool = Pool::default();
     let mut vars = Vec::new();
