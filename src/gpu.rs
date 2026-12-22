@@ -1269,21 +1269,23 @@ fn unify_locked(gpu: &Gpu, pool: &Pool) -> Result<UnifyOut, GpuFail> {
     }
     stages.push((&gpu.unify_finish, 1));
     stages.push((&gpu.unify_occurs, groups_x));
+    // All unification passes bind the same buffers for this solve.
+    let group = unify_group(
+        gpu,
+        &cache.params,
+        &cache.parent,
+        &cache.desc,
+        &cache.emitted,
+        &cache.nodes,
+        &cache.children,
+        &cache.eqs,
+        &cache.counters,
+    );
     let passes: Vec<Pass> = stages
         .into_iter()
         .map(|(pipeline, x)| Pass {
             pipeline,
-            group: unify_group(
-                gpu,
-                &cache.params,
-                &cache.parent,
-                &cache.desc,
-                &cache.emitted,
-                &cache.nodes,
-                &cache.children,
-                &cache.eqs,
-                &cache.counters,
-            ),
+            group: group.clone(),
             x,
             y: 1,
         })
